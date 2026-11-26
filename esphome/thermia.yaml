@@ -67,6 +67,7 @@ sensor:
   # Sensor temperatures are encoded as value + 40 (so that -40 °C fits in one byte).
   - {platform: template, name: Outdoor temperature,    unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "float v = id(tp).value(0x30); return std::isnan(v) ? v : v - 40;"}
   - {platform: template, name: Room setpoint,          unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x00);"}
+  - {platform: template, name: Room setback,           state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x05);"}
   - {platform: template, name: Heating curve,          state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x03);"}
   # Supply/return/brine/supply setpoint: match the display, not yet change-tested.
   - {platform: template, name: Supply line,            unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x28);"}
