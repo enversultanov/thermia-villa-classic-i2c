@@ -71,7 +71,7 @@ sensor:
   # Supply/return/brine/supply setpoint: match the display, not yet change-tested.
   - {platform: template, name: Supply line,            unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x28);"}
   - {platform: template, name: Return line,            unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x29);"}
-  - {platform: template, name: Brine out,              unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "float v = id(tp).value(0x2B); return std::isnan(v) ? v : v - 40;"}
+  - {platform: template, name: Sensor r2B (unknown),   entity_category: diagnostic, unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "float v = id(tp).value(0x2B); return std::isnan(v) ? v : v - 40;"}
   - {platform: template, name: Brine in,               unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "float v = id(tp).value(0x2D); return std::isnan(v) ? v : v - 40;"}
   - {platform: template, name: Supply line setpoint,   unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x32);"}
   - {platform: template, name: Integral setting, unit_of_measurement: "°min", state_class: measurement, entity_category: diagnostic, accuracy_decimals: 0, update_interval: 30s, lambda: "float v = id(tp).value(0x11); return std::isnan(v) ? v : (float) (int8_t) (uint8_t) v;"}
@@ -79,7 +79,7 @@ sensor:
   - {platform: template, name: Curve min,              unit_of_measurement: "°C", device_class: temperature, state_class: measurement, entity_category: diagnostic, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x06);"}
   - {platform: template, name: Curve max,              unit_of_measurement: "°C", device_class: temperature, state_class: measurement, entity_category: diagnostic, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x07);"}
   - {platform: template, name: Max return,             unit_of_measurement: "°C", device_class: temperature, state_class: measurement, entity_category: diagnostic, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(tp).value(0x0B);"}
-  - {platform: template, name: Sensor r2C (unknown),   unit_of_measurement: "°C", device_class: temperature, state_class: measurement, entity_category: diagnostic, accuracy_decimals: 0, update_interval: 30s, lambda: "float v = id(tp).value(0x2C); return std::isnan(v) ? v : v - 40;"}
+  - {platform: template, name: Brine out r2C,           unit_of_measurement: "°C", device_class: temperature, state_class: measurement, accuracy_decimals: 0, update_interval: 30s, lambda: "float v = id(tp).value(0x2C); return std::isnan(v) ? v : v - 40;"}
 
 binary_sensor:
   # The front panel LEDs, top to bottom.

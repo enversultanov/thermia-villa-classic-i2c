@@ -20,9 +20,9 @@ The display text (Swedish) is given so you can find the value in the pump's menu
 | 0x11 | Integral **setting** (°min) | Integral (in the curve menu) | int8 | Probable: = display +7 and constant; the running integral (−660 in a test) is not in 0x00–0x3C |
 | 0x28 | Supply line (°C) | Framl | raw | Probable (1–2 °C below the display) |
 | 0x29 | Return line (°C) | Returl | raw | Probable (1–2 °C below the display) |
-| 0x2B | Brine out, to borehole (°C)? | Kb till | **value − 40** | Doubtful (= display 9 once, but in − out ≈ 0 while the compressor runs) |
-| 0x2C | Probably brine out or evaporator (°C) | – | value − 40 | Probable (drops to ~4–5 °C every time the compressor runs) |
-| 0x2D | Brine in, from borehole (°C) | Kb fr. | **value − 40** | Probable (= display 10) |
+| 0x2B | Unknown temperature (°C) | – | value − 40 | Previously mislabeled brine out; 6 °C while the display showed −2 / 3 °C. |
+| 0x2C | Brine out, to borehole (°C) | Kb fr. | value − 40 | Matched display Kb fr. −2 °C and later −1 °C during operation; an earlier operating observation also matched. Recheck on other firmware versions. |
+| 0x2D | Brine in, from borehole (°C) | Kb till | value − 40 | Matched display Kb till 3 °C and later 4 °C during operation; verify across additional operating states. |
 | 0x30 | Outdoor temperature (°C) | Ute | **value − 40** | **Confirmed** (14 and 10 °C, follows an external sensor) |
 | 0x20 | Indoor/room sensor? (°C) | – | value − 40 | Guess (16–20 °C, slowly varying) |
 | 0x31 | Room setpoint, copy (°C) | – | raw | Probable (follows 0x00 when the setpoint is changed) |
